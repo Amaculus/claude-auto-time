@@ -1,6 +1,6 @@
 # Claude Auto Time
 
-Automatic time awareness for Claude Code. Injects the current date and time into every conversation so Claude always knows the time — no tool calls, no prompting, just works.
+A Claude Code plugin that injects the current date and time into every conversation. Claude reads the timestamp from its context instead of running a tool call.
 
 ## Install
 
@@ -10,37 +10,25 @@ Automatic time awareness for Claude Code. Injects the current date and time into
 
 Restart Claude Code after installing.
 
-## What it does
+## How it works
 
-On every session start and every prompt you send, a hook injects the current timestamp into Claude's context:
+A hook fires on `SessionStart` and `UserPromptSubmit`. It runs a small Node.js script that prints the current date/time as plain text into Claude's context. Claude sees something like:
 
 ```
 [2026-02-15 01:25] Always start every text response with [YYYY-MM-DD HH:MM] ...
 ```
 
-Claude sees this and timestamps its responses automatically. You get:
+The instruction tells Claude to prefix its responses with a timestamp. It follows this most of the time. It's not enforced at the UI level since hooks can't modify rendering.
 
-- Current date and time on every message — no tool calls
-- Timestamped responses from Claude
-- Works silently in the background
+## Why Node.js
 
-## How it works
+Claude Code requires Node.js, so it's already installed for every user. Bash scripts don't work on Windows because the hook runner uses `cmd.exe`. PowerShell has encoding issues. Python isn't guaranteed to be installed. Node is the one thing that works everywhere.
 
-A single 8-line Node.js script runs on `SessionStart` and `UserPromptSubmit` hook events. It outputs the current date/time as plain text context that Claude reads on every message.
-
-Node.js is the only dependency — and Claude Code already requires it, so there's nothing extra to install.
-
-## Cross-platform
-
-Works on Windows, macOS, and Linux. The hook uses Node.js (not bash, not PowerShell, not Python) because it's the one runtime guaranteed to exist on every Claude Code installation.
-
-**Why not bash?** Claude Code's hook runner uses `cmd.exe` on Windows. Bash scripts fail silently.
-
-**Why not inline `node -e`?** `cmd.exe` splits unquoted arguments on spaces, breaking any non-trivial JS expression. A `.js` file avoids this entirely.
+The script is in a `.js` file rather than inline `node -e` because `cmd.exe` splits unquoted arguments on spaces, which breaks any expression longer than one word.
 
 ## Token cost
 
-~30 tokens per message. Over 100 messages that's ~3,000 tokens — less than 2% of the 200K context window.
+About 30 tokens per message. Over a 100-message conversation that adds up to roughly 3,000 tokens, or about 1.5% of the 200K context window.
 
 ## Uninstall
 
