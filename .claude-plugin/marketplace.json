@@ -1,0 +1,13 @@
+{
+  "name": "claude-auto-time",
+  "owner": {
+    "name": "Amaculus"
+  },
+  "plugins": [
+    {
+      "name": "claude-auto-time",
+      "source": "./",
+      "description": "Automatic time awareness for Claude Code"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "claude-auto-time",
+  "description": "Automatic time awareness for Claude Code. Injects current date/time on every prompt so Claude always knows the time without tool calls.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Amaculus"
+  },
+  "tags": ["time", "timestamp", "context", "utility", "hooks"]
+}
